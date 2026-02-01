@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark, premium defaults */
+    --bg: 9 12 18;
+    --panel: 14 18 27;
+    --text: 226 232 240;
+    --muted: 148 163 184;
+    --primary: 99 102 241;
+    --primary-2: 59 130 246;
+    --border: 30 41 59;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-[rgb(var(--bg))] text-[rgb(var(--text))] antialiased;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica,
+      Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    background-image:
+      radial-gradient(900px 600px at 15% 0%, rgba(99, 102, 241, 0.18), transparent 55%),
+      radial-gradient(800px 520px at 85% 10%, rgba(59, 130, 246, 0.14), transparent 55%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: rgba(var(--primary), 0.25);
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-[rgb(var(--border))] bg-[rgb(var(--panel))] shadow-sm;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.04),
+      0 10px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-semibold transition;
+    @apply transition-colors transition-transform active:scale-[0.98];
+  }
+
+  .btn-primary {
+    @apply btn bg-indigo-600 text-white hover:bg-indigo-500;
+  }
+
+  .btn-ghost {
+    @apply btn border border-[rgb(var(--border))] bg-[rgb(var(--panel))] text-[rgb(var(--text))] hover:bg-white/5;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-[rgb(var(--border))] bg-[rgb(var(--panel))] px-3 py-2 text-sm outline-none;
+    @apply text-[rgb(var(--text))] placeholder:text-[rgb(var(--muted))];
+    @apply ring-indigo-400/20 focus:ring-4;
+  }
+}
